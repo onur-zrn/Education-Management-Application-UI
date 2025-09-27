@@ -1,0 +1,239 @@
+/* EducationAssignmentPanel Styles */
+
+.education-assignment-panel {
+  margin-top: 3rem;
+  padding: 2rem;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Panel Header */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.panel-title {
+  margin: 0;
+  color: #495057;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.refresh-btn {
+  padding: 0.5rem 1rem;
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.refresh-btn:hover {
+  background-color: #138496;
+  transform: translateY(-1px);
+}
+
+/* Status Info */
+.status-info {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 6px;
+  font-size: 14px;
+  border: 1px solid;
+}
+
+.status-success {
+  background-color: #e6ffe6;
+  color: #006600;
+  border-color: #ccffcc;
+}
+
+.status-error {
+  background-color: #ffe6e6;
+  color: #cc0000;
+  border-color: #ffcccc;
+}
+
+.status-warning {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+/* Assignment Form */
+.assignment-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .assignment-form {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.875rem;
+}
+
+.form-select {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  font-size: 14px;
+  background-color: white;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-select:disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+.form-select option {
+  padding: 0.5rem;
+}
+
+/* Assign Button */
+.assign-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  background-color: #007bff;
+  color: white;
+}
+
+.assign-btn:hover:not(.disabled) {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+.assign-btn.disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.assign-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Info Box */
+.info-box {
+  padding: 1rem;
+  background-color: #e7f3ff;
+  border-radius: 6px;
+  border: 1px solid #b3d9ff;
+  font-size: 13px;
+  color: #0066cc;
+}
+
+.info-box strong {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .education-assignment-panel {
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+  
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .panel-title {
+    font-size: 1.25rem;
+  }
+  
+  .assignment-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .education-assignment-panel {
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 8px;
+  }
+  
+  .panel-title {
+    font-size: 1.1rem;
+  }
+  
+  .form-select {
+    font-size: 13px;
+  }
+  
+  .assign-btn {
+    width: 100%;
+    padding: 1rem;
+  }
+}
+
+/* Animation for loading states */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.assign-btn:disabled {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Focus and hover effects */
+.form-select:hover:not(:disabled) {
+  border-color: #adb5bd;
+}
+
+.refresh-btn:focus,
+.assign-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}

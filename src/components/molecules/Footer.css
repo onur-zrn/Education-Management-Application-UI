@@ -1,0 +1,22 @@
+/* Footer */
+.custom-footer {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 3rem 0 2rem;
+}
+
+.footer-section h5 {
+  color: #ff6b6b;
+  margin-bottom: 1rem;
+}
+
+.footer-section a {
+  color: #ced4da;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: #ff6b6b;
+} 

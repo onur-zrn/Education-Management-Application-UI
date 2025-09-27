@@ -1,0 +1,475 @@
+/* Notification.css */
+
+/* Notification Container */
+.notification {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120%);
+  max-width: 520px;
+  min-width: 440px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(32px) saturate(180%);
+  border-radius: 24px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+}
+
+.notification.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  animation: slideInFromTop 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Notification Types */
+.notification-success {
+  border-left: 5px solid #10b981;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(236, 253, 245, 0.9) 50%,
+    rgba(220, 252, 231, 0.85) 100%
+  );
+  box-shadow: 
+    0 20px 60px rgba(16, 185, 129, 0.15),
+    0 8px 32px rgba(16, 185, 129, 0.08),
+    0 0 0 1px rgba(16, 185, 129, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.notification-error {
+  border-left: 5px solid #ef4444;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(254, 242, 242, 0.9) 50%,
+    rgba(252, 226, 226, 0.85) 100%
+  );
+  box-shadow: 
+    0 20px 60px rgba(239, 68, 68, 0.15),
+    0 8px 32px rgba(239, 68, 68, 0.08),
+    0 0 0 1px rgba(239, 68, 68, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Notification Content */
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 32px;
+  position: relative;
+}
+
+.notification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  flex-shrink: 0;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.notification-icon::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+  opacity: 0;
+}
+
+.notification-success .notification-icon {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 50%, #86efac 100%);
+  color: #047857;
+}
+
+.notification-error .notification-icon {
+  background: linear-gradient(135deg, #fef2f2 0%, #fecaca 50%, #fca5a5 100%);
+  color: #dc2626;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.6;
+  word-break: break-word;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+
+.notification-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.03);
+  border: none;
+  border-radius: 14px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  flex-shrink: 0;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.notification-close:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #374151;
+  transform: scale(1.1);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.notification-close:active {
+  transform: scale(0.95);
+  transition: all 0.1s ease;
+}
+
+/* Progress Bar */
+.notification-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  border-radius: 0 0 24px 24px;
+}
+
+.notification-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform: translateX(-100%);
+  transition: transform 10s linear;
+  position: relative;
+  overflow: hidden;
+}
+
+.notification.show .notification-progress-bar {
+  transform: translateX(0);
+}
+
+.notification-success .notification-progress-bar {
+  background: linear-gradient(90deg, #10b981 0%, #34d399 50%, #6ee7b7 100%);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.notification-error .notification-progress-bar {
+  background: linear-gradient(90deg, #ef4444 0%, #f87171 50%, #fca5a5 100%);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Gelişmiş Animasyonlar */
+@keyframes slideInFromTop {
+  0% {
+    transform: translateX(-50%) translateY(-120%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+    opacity: 0.8;
+  }
+  70% {
+    transform: translateX(-50%) translateY(-4px);
+    opacity: 0.9;
+  }
+  85% {
+    transform: translateX(-50%) translateY(2px);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .notification {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    transform: translateY(-120%);
+    max-width: none;
+    min-width: auto;
+  }
+  
+  .notification.show {
+    transform: translateY(0);
+  }
+  
+  .notification:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+  
+  .notification-content {
+    padding: 24px 28px;
+    gap: 18px;
+  }
+  
+  .notification-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+  }
+  
+  .notification-message {
+    font-size: 15px;
+  }
+  
+  .notification-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification {
+    border-radius: 20px;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    transform: translateY(-120%);
+  }
+  
+  .notification.show {
+    transform: translateY(0);
+  }
+  
+  .notification:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+  
+  .notification-content {
+    padding: 22px 24px;
+    gap: 16px;
+  }
+  
+  .notification-message {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  
+  .notification-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  
+  .notification-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .notification {
+    background: rgba(17, 24, 39, 0.95);
+    border-color: rgba(75, 85, 99, 0.3);
+    box-shadow: 
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .notification-success {
+    background: linear-gradient(135deg, 
+      rgba(17, 24, 39, 0.95) 0%, 
+      rgba(6, 78, 59, 0.2) 50%,
+      rgba(5, 46, 22, 0.15) 100%
+    );
+  }
+  
+  .notification-error {
+    background: linear-gradient(135deg, 
+      rgba(17, 24, 39, 0.95) 0%, 
+      rgba(127, 29, 29, 0.2) 50%,
+      rgba(87, 13, 13, 0.15) 100%
+    );
+  }
+  
+  .notification-message {
+    color: #f9fafb;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  
+  .notification-close {
+    color: #9ca3af;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .notification-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #f3f4f6;
+  }
+  
+  .notification-progress {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Multiple notifications stacking */
+.notification:nth-child(2) {
+  top: 128px;
+  transform: translateX(-50%) translateY(-120%) scale(0.98);
+}
+
+.notification:nth-child(3) {
+  top: 230px;
+  transform: translateX(-50%) translateY(-120%) scale(0.96);
+}
+
+.notification:nth-child(4) {
+  top: 325px;
+  transform: translateX(-50%) translateY(-120%) scale(0.94);
+}
+
+.notification.show:nth-child(2) {
+  transform: translateX(-50%) translateY(0) scale(0.98);
+}
+
+.notification.show:nth-child(3) {
+  transform: translateX(-50%) translateY(0) scale(0.96);
+}
+
+.notification.show:nth-child(4) {
+  transform: translateX(-50%) translateY(0) scale(0.94);
+}
+
+/* Gelişmiş hover efektleri */
+.notification:hover {
+  transform: translateX(-50%) translateY(-8px) scale(1.01);
+  box-shadow: 
+    0 32px 80px rgba(0, 0, 0, 0.12),
+    0 16px 40px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.notification:hover .notification-progress-bar {
+  animation-play-state: paused;
+}
+
+/* Success specific styling */
+.notification-success:hover {
+  box-shadow: 
+    0 32px 80px rgba(16, 185, 129, 0.2),
+    0 16px 40px rgba(16, 185, 129, 0.15),
+    0 0 0 1px rgba(16, 185, 129, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Error specific styling */
+.notification-error:hover {
+  box-shadow: 
+    0 32px 80px rgba(239, 68, 68, 0.2),
+    0 16px 40px rgba(239, 68, 68, 0.15),
+    0 0 0 1px rgba(239, 68, 68, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Glassmorphism effect enhancement */
+.notification::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    rgba(255, 255, 255, 0.1) 70%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Loading shimmer effect for progress bar */
+.notification-progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shimmer 2.5s infinite ease-in-out;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Mikro animasyonlar */
+.notification-icon svg {
+  transition: all 0.3s ease;
+}
+
+/* Daha yumuşak geçişler */
+* {
+  box-sizing: border-box;
+}
+
+.notification * {
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}

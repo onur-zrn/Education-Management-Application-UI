@@ -1,0 +1,77 @@
+.profile-image-box {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 24px;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  margin-left: 20px;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-main-container {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-info-box {
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 24px;
+  padding: 48px 40px;
+  min-width: 400px;
+  max-width: 520px;
+  font-size: 1.35rem;
+  color: #222;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.1);
+  margin: 5px auto;
+  
+  
+}
+
+.profile-info-box strong {
+  font-size: 1.2rem;
+  color: #2d2d6a;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 170px;
+}
+
+.profile-info-box span {
+  color: #333;
+  font-weight: 400;
+}
+
+.profile-info-box button {
+  font-size: 1.5rem;
+  padding: 16px 40px;
+  border-radius: 16px;
+  margin: 0 12px;
+  margin-top: 24px;
+  font-weight: 600;
+}
+
+.profile-info-box br {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+  .profile-info-box {
+    min-width: 220px;
+    padding: 18px 10px;
+    font-size: 1rem;
+  }
+}

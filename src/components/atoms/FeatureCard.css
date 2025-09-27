@@ -1,0 +1,59 @@
+.feature-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-face {
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  transition: transform 0.6s;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+.card-front {
+  background: #fff;
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+.card-back {
+  background: #f7f7f7;
+  transform: rotateY(180deg);
+}
+
+.feature-card.flipped .card-front {
+  transform: rotateY(-180deg);
+}
+
+.feature-card.flipped .card-back {
+  transform: rotateY(0deg);
+}
+
+.feature-card {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+}
+
+.card-back p strong {
+  margin-right: 0.25rem;
+}
+
+.card-back p:last-child {
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+.status.BAŞARILI {
+  color: green; 
+}
+
+.status.BAŞARISIZ {
+  color: red;   
+}
